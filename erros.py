@@ -23,3 +23,16 @@ class ErroSintatico(Exception):
 
 
         super().__init__(mensagem)
+
+
+# Erro do analisador semântico: uso de uma variável que nunca recebeu valor com 'set'.
+# Mensagem no formato do enunciado (as aspas são as curvas ‘ ’). A 'linha' fica guardada,
+# mas não aparece na mensagem, como no enunciado.
+class ErroSemantico(Exception):
+    def __init__(self, nome, linha = None):
+        self.nome = nome
+        self.linha = linha
+
+        super().__init__(
+            f"Erro Semântico: Variável ‘{nome}’ não foi inicializada."
+        )
